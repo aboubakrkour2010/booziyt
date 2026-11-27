@@ -23,39 +23,7 @@ export const products = [
     title: "زيت الزيتون البلدية",
     category: "oil",
     image: "/s/img/p/oil-shop.webp",
-    price: 250,
-    sizes: [
-      {
-        label: "5L",
-        price: 250
-      },
-      {
-        label: "10L",
-        price: 500
-      },
-      {
-        label: "15L",
-        price: 750
-      },
-      {
-        label: "20L",
-        price: 1000
-      },
-      {
-        label: "25L",
-        price: 1250
-      }
-    ],
-    best: true,
-    tag: "الأكثر مبيعاً",
-    description: "زيت زيتون بلدي طبيعي 100٪ من تعاونية بو الزيت. 60 درهم للتر."
-  },
-  {
-    slug: "arbequina-oil",
-    title: "زيت الزيتون لاربيكين",
-    category: "oil",
-    image: "/s/img/p/olive-oil.webp",
-    price: 225,
+    price: 200,
     sizes: [
       {
         label: "5L",
@@ -79,7 +47,39 @@ export const products = [
       }
     ],
     best: true,
-    description: "زيت زيتون من نوع لاربيكين (Arbequina)، طعم خفيف وفاكهي. 45 درهم للتر."
+    tag: "الأكثر مبيعاً",
+    description: "زيت زيتون بلدي طبيعي 100٪ من تعاونية بو الزيت. 40 درهم للتر."
+  },
+  {
+    slug: "arbequina-oil",
+    title: "زيت الزيتون لاربيكين",
+    category: "oil",
+    image: "/s/img/p/olive-oil.webp",
+    price: 175,
+    sizes: [
+      {
+        label: "5L",
+        price: 175
+      },
+      {
+        label: "10L",
+        price: 350
+      },
+      {
+        label: "15L",
+        price: 525
+      },
+      {
+        label: "20L",
+        price: 700
+      },
+      {
+        label: "25L",
+        price: 875
+      }
+    ],
+    best: true,
+    description: "زيت زيتون من نوع لاربيكين (Arbequina)، طعم خفيف وفاكهي. 35 درهم للتر."
   },
   {
     slug: "argan-food-oil",

@@ -41,11 +41,11 @@ export default function OilPage() {
       oldPrice: "900 د.م",
 
       sizes: [
-        { label: "5L", price: 250 },
-        { label: "10L", price: 450 },
-        { label: "15L", price: 675 },
-        { label: "20L", price: 900 },
-        { label: "25L", price: 1125 },
+        { label: "5L", price: 175 },
+        { label: "10L", price: 350 },
+        { label: "15L", price: 525 },
+        { label: "20L", price: 700 },
+        { label: "25L", price: 875 },
       ],
     },
 

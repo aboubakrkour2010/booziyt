@@ -8,8 +8,8 @@ const amiri = Amiri({
 });
 
 const prices = {
-  1: 0,
-  5: 0,
+  1: 40,
+  5: 200,
 };
 
 export default function OliveSeasonPage() {
@@ -27,7 +27,7 @@ export default function OliveSeasonPage() {
   const [success, setSuccess] = useState(false);
   const [orderNumber, setOrderNumber] = useState("");
 
-  const pricePerLiter = 0;
+  const pricePerLiter = 40;
   const total = quantity * pricePerLiter;
 
   const paymentMethod =
@@ -156,7 +156,7 @@ alert(data.error || "وقع مشكل أثناء إرسال الطلب");
     </div>
 
     <div className="mt-1 text-xs font-bold text-[#26e000]">
-      0 درهم
+      {prices[5]} درهم
     </div>
   </div>
 
@@ -178,7 +178,7 @@ alert(data.error || "وقع مشكل أثناء إرسال الطلب");
     </div>
 
     <div className="mt-1 text-xs font-bold text-[#26e000]">
-      0 درهم
+      {prices[1]} درهم
     </div>
   </div>
 
