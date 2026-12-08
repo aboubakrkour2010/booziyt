@@ -638,7 +638,7 @@ footer .copy{font-size:12px;opacity:.6;border-top:1px solid rgba(255,255,255,.12
   <section class="sec">
     <div class="info">
       <div class="ibox"><h3>🚚 التوصيل</h3><ul>
-        <li>📍 لجميع مدن المغرب</li><li>⏱️ من 24 حتى 72 ساعة</li><li>💰 أكادير 20 د.م · المدن الأخرى 35 د.م</li><li>🎁 مجاني فالباقات ولا من 600 د.م فما فوق</li><li>🏪 الاستلام من المحل بأكادير</li></ul></div>
+        <li>📍 لجميع مدن المغرب</li><li>⏱️ من 24 حتى 72 ساعة</li><li>💰 أكادير 20 د.م · المدن الأخرى 35 د.م</li><li>🎁 مجاني فالباقات ولا من 800 د.م ديال المنتوجات فما فوق (بلا زيت الزيتون)</li><li>🏪 الاستلام من المحل بأكادير</li></ul></div>
       <div class="ibox"><h3>💳 طرق الدفع</h3><ul>
         <li>💵 الدفع عند الاستلام</li><li>🏦 التحويل البنكي</li><li>💸 Cash Plus</li><li>🔄 سياسة الاستبدال والإرجاع</li></ul></div>
     </div>
@@ -662,7 +662,7 @@ footer .copy{font-size:12px;opacity:.6;border-top:1px solid rgba(255,255,255,.12
       <details open><summary>شحال كياخد التوصيل؟</summary><p>التوصيل لجميع مدن المغرب كياخد من 24 حتى 72 ساعة من بعد تأكيد الطلب.</p></details>
       <details><summary>واش نقدر نخلص ملي توصلني السلعة؟</summary><p>إيه، الدفع عند الاستلام متاح. وكاين حتى التحويل البنكي و Cash Plus.</p></details>
       <details><summary>واش المنتجات طبيعية 100%؟</summary><p>المنتجات ديالنا جاية من محلنا، ضيعاتنا ومناحلنا، طبيعية وأصلية ومختارة بعناية.</p></details>
-      <details><summary>واش التوصيل فابور؟</summary><p>التوصيل مجاني فجميع الباقات، ولا ملي يوصل المجموع ديال الطلب 600 درهم فما فوق. غير هاكا: أكادير 20 درهم، والمدن الأخرى 35 درهم.</p></details>
+      <details><summary>واش التوصيل فابور؟</summary><p>التوصيل مجاني فجميع الباقات، ولا ملي يوصل مجموع المنتوجات 800 درهم فما فوق (زيت الزيتون والتوصيل ما كيتحسبوش). غير هاكا: أكادير 20 درهم، والمدن الأخرى 35 درهم.</p></details>
       <details><summary>واش كاين الاستبدال والإرجاع؟</summary><p>إيه، عندنا سياسة استبدال وإرجاع. تواصل معانا فالواتساب وغادي نعاونوك.</p></details>
     </div>
   </section>
@@ -728,7 +728,8 @@ const CONFIG = {
   currency: "د.م",
   shipAgadir: 20,                        // ثمن التوصيل لأكادير
   shipOther: 35,                         // ثمن التوصيل للمدن الأخرى
-  freeShipFrom: 600,                     // التوصيل مجاني ملي يوصل المجموع لهاد الثمن
+  freeShipFrom: 800,                     // التوصيل مجاني ملي يوصل مجموع المنتوجات (بلا زيت الزيتون وبلا التوصيل) لهاد الثمن
+  freeShipExclude: ["olive-oil","arbequina-oil"], // منتوجات ما كتحسبش فالتوصيل المجاني
   localCities: ["أكادير"],               // المدن اللي كتاخد ثمن أكادير
   imgDir: "/s/img/",                     // دوسي الصور: public/s/img
   imgRemote: "",
@@ -909,12 +910,13 @@ const lineP=i=>byId(i.id).variants[i.vi].p*i.q;
 const subtotal=()=>cart.reduce((s,i)=>s+lineP(i),0);
 let shipCity="",shipPickup=false;
 const hasPack=()=>cart.some(i=>byId(i.id).shipFree);
-const freeShip=()=>hasPack()||subtotal()>=CONFIG.freeShipFrom;
+const freeBase=()=>cart.filter(i=>!(CONFIG.freeShipExclude||[]).includes(i.id)).reduce((s,i)=>s+lineP(i),0);
+const freeShip=()=>hasPack()||freeBase()>=CONFIG.freeShipFrom;
 const onlyPacks=freeShip;
 const shipFee=()=>!cart.length||freeShip()||shipPickup?0:!shipCity?null:CONFIG.localCities.includes(shipCity)?CONFIG.shipAgadir:CONFIG.shipOther;
 const shipText=()=>!cart.length?"—":freeShip()?"مجاني 🎁":shipPickup?"مجاني (من المحل) 🏪":shipCity?fmt(shipFee()):`أكادير ${CONFIG.shipAgadir} · مدن أخرى ${CONFIG.shipOther} ${CONFIG.currency}`;
 const total=()=>subtotal()+(shipFee()||0);
-const freeHint=()=>{const r=CONFIG.freeShipFrom-subtotal();return `💡 زيد ${fmt(r)} ولا زيد باقة وربح التوصيل المجاني 🎁`};
+const freeHint=()=>{const r=CONFIG.freeShipFrom-freeBase();return `💡 زيد ${fmt(r)} من المنتوجات (زيت الزيتون ما كيتحسبش) ولا زيد باقة وربح التوصيل المجاني 🎁`};
 function refreshShip(){const a=$("#shipLine"),b=$("#oTot"),c=$("[data-submit]");if(a)a.textContent=shipText();if(b)b.textContent=fmt(total())+" ▾";if(c)c.textContent="✅ تأكيد الطلب · "+fmt(total());$$(".osum [data-li]").forEach(e=>{const i=cart[+e.dataset.li];if(i&&byId(i.id))e.textContent=fmt(lineP(i))})}
 function renderCart(){
   $$(".cc").forEach(c=>c.textContent=cart.reduce((s,i)=>s+i.q,0));
@@ -1081,7 +1083,7 @@ const navMap=[["#top","top"],["#shop","shop"],["#packs","packs"]];
 addEventListener("scroll",()=>{let a="#top";for(const[h,id]of navMap){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.4)a=h}
   $$(".bnav a[href^='#']").forEach(x=>x.classList.toggle("on",x.getAttribute("href")===a))},{passive:true});
 
-$("#ann").innerHTML=(t=>t+t)(["🚚 توصيل لجميع مدن المغرب <b>24-72 ساعة</b>","💵 الدفع عند الاستلام","🎁 التوصيل مجاني: الباقات ولا <b>+600 د.م</b>","🌿 منتجات طبيعية 100%","⭐ +2100 زبون راضٍ"].map(x=>`<span>${x}</span>`).join(""));
+$("#ann").innerHTML=(t=>t+t)(["🚚 توصيل لجميع مدن المغرب <b>24-72 ساعة</b>","💵 الدفع عند الاستلام","🎁 التوصيل مجاني: الباقات ولا <b>+800 د.م</b> ديال المنتوجات","🌿 منتجات طبيعية 100%","⭐ +2100 زبون راضٍ"].map(x=>`<span>${x}</span>`).join(""));
 $("#yr").textContent=new Date().getFullYear();
 hydrateStatic();renderBest();renderCats();renderFilters();renderPacks();renderGrid();renderCart();route();
 if(CONFIG.productsApi){fetch(CONFIG.productsApi,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!Array.isArray(d)||!d.length)return;setProducts(d);cart=cart.filter(i=>byId(i.id)&&byId(i.id).variants[i.vi]);save();renderBest();renderCats();renderFilters();renderPacks();renderGrid();renderCart();refreshShip();if(pm.id&&byId(pm.id)&&$("#pSheet")&&$("#pSheet").classList.contains("on")){pm.vi=Math.min(pm.vi,byId(pm.id).variants.length-1);drawProduct(false)}if(cpCat)renderCpGrid()}).catch(()=>{})}

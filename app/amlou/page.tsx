@@ -24,6 +24,21 @@ export default function AmlouPage() {
         },
       ],
     },
+    {
+      slug: "amlou-almond",
+      name: "مكمل المكسرات ",
+      image: "/IMG_4560.jpeg",
+      oldPrice: "170 د.م",
+
+      sizes: [
+        {
+          label: "g",
+          price: 200,
+        },
+      ],
+    },
+
+
 
 {
   slug: "almond-amlou",
