@@ -595,6 +595,21 @@ export const products = [
     description: "أملو طبيعي باللوز وزيت الأركان والعسل."
   },
   {
+  slug: "amlou-almond",
+  category: "amlou",
+  title: "خلطة المكسرات",
+  image: "/s/img/p/almond-IMG_4560.jpeg",
+  price: 200,
+  sizes: [
+    {
+      label: "1kg",
+      price: 200,
+    },
+  ],
+  best: true,
+  description: "خلطة المكسرات بالعسل.",
+},
+  {
     slug: "almond-amlou",
     title: "أملو اللوز بزيت الزيتون",
     category: "amlou",
