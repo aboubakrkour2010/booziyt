@@ -594,11 +594,11 @@ export const products = [
     best: true,
     description: "أملو طبيعي باللوز وزيت الأركان والعسل."
   },
-  {
-  slug: "amlou-almond",
+ {
+  slug: "nut-mix-honey",
+  title: "خلطة المكسرات بالعسل",
   category: "amlou",
-  title: "خلطة المكسرات",
-  image: "/s/img/p/almond-IMG_4560.jpeg",
+  image: "/s/img/p/nut-mix-honey.webp",
   price: 200,
   sizes: [
     {
@@ -606,8 +606,6 @@ export const products = [
       price: 200,
     },
   ],
-  best: true,
-  description: "خلطة المكسرات بالعسل.",
 },
   {
     slug: "almond-amlou",
