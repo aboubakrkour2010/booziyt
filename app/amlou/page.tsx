@@ -24,19 +24,18 @@ export default function AmlouPage() {
         },
       ],
     },
+    
     {
-      slug: "amlou-almond",
-      name: "مكمل المكسرات ",
-      image: "/IMG_4560.jpeg",
-      oldPrice: "170 د.م",
-
-      sizes: [
-        {
-          label: "g",
-          price: 200,
-        },
-      ],
+  slug: "nut-mix-honey",
+  name: "خلطة المكسرات بالعسل",
+  image: "/IMG_4560.jpeg",
+  sizes: [
+    {
+      label: "1kg",
+      price: 200,
     },
+  ],
+},
 
 
 
