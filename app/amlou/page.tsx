@@ -28,7 +28,7 @@ export default function AmlouPage() {
     {
   slug: "nut-mix-honey",
   name: "خلطة المكسرات بالعسل",
-  image: "/IMG_4560.jpeg",
+  image: "/moha.jpeg",
   sizes: [
     {
       label: "1kg",

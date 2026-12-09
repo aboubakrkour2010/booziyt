@@ -598,7 +598,7 @@ export const products = [
   slug: "nut-mix-honey",
   title: "خلطة المكسرات بالعسل",
   category: "amlou",
-  image: "/s/img/p/nut-mix-honey.webp",
+ image: "/s/img/p/moha.jpeg",
   price: 200,
   sizes: [
     {
